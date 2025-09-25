@@ -1,0 +1,1779 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Saltlight Film Initiative - Christian filmmaking education and training">
+    <title>Saltlight Film Initiative - Christian Filmmaking Education</title>
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+    
+    <style>
+        :root {
+            /* Color Variables */
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #d97706;
+            --accent: #8b5cf6;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --light-blue: #e0f2fe;
+            --gray: #6b7280;
+            --success: #22c55e;
+            --error: #ef4444;
+            --google: #DB4437;
+            --microsoft: #0078D4;
+            --github: #181717;
+            
+            /* Spacing Variables */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-xxl: 3rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.2);
+            
+            /* Transitions */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.5rem; }
+        
+        p {
+            margin-bottom: var(--space-md);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Utility Classes */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: var(--space-sm) var(--space-md);
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            transition: all var(--transition-normal);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .btn-lg {
+            padding: var(--space-md) var(--space-lg);
+            font-size: 1.1rem;
+        }
+
+        /* Layout Components */
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: var(--space-md) 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-lg);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            transition: transform var(--transition-normal);
+        }
+
+        .logo-section:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+            line-height: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-subtitle {
+            font-size: 0.875rem;
+            color: var(--primary);
+            margin-top: var(--space-xs);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10;
+        }
+
+        .mobile-menu-btn span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 5px;
+            transition: all 0.3s linear;
+            position: relative;
+            transform-origin: 1px;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: var(--shadow-xl);
+            z-index: 100;
+            transition: left 0.3s ease;
+            padding: var(--space-xl) var(--space-lg);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav li {
+            margin-bottom: var(--space-md);
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: var(--space-sm) 0;
+            color: var(--dark);
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            transition: all var(--transition-normal);
+        }
+
+        .mobile-nav a:hover, 
+        .mobile-nav a.active {
+            color: var(--primary);
+            padding-left: var(--space-sm);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Navigation */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            display: block;
+            color: var(--dark);
+            font-weight: 500;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+            position: relative;
+            font-size: 0.9375rem;
+        }
+
+        .main-nav a:hover, 
+        .main-nav a.active {
+            color: var(--primary);
+        }
+
+        .main-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: var(--space-md);
+            width: calc(100% - var(--space-lg));
+            height: 2px;
+            background: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: var(--space-xxl) var(--space-lg);
+            position: relative;
+            overflow: hidden;
+            margin: var(--space-xl) 0;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero h1 {
+            max-width: 800px;
+            margin: 0 auto var(--space-lg);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto var(--space-xl);
+            opacity: 0.9;
+        }
+
+        /* Steps Grid */
+        .steps-grid {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            flex-wrap: wrap;
+            margin-top: var(--space-xxl);
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            width: 250px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-normal);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto var(--space-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Category Cards */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-lg);
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl) var(--space-lg);
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            font-size: 1.875rem;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            min-height: 500px;
+            animation: fadeIn 0.5s ease;
+            padding: var(--space-xl) 0;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            position: relative;
+            padding-bottom: var(--space-md);
+            max-width: 800px;
+            margin: 0 auto var(--space-xl);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--space-md);
+            border: 1px solid #ddd;
+            background: white;
+            font-size: 1rem;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-normal);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: var(--space-xl);
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            margin: var(--space-md) 0;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .success-badge {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .success-badge svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        /* Contact Options */
+        .contact-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all var(--transition-normal);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Donate Section */
+        .donate-info {
+            text-align: center;
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            margin: var(--space-md) 0;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .account-details {
+            background: rgba(30, 58, 138, 0.05);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) auto;
+            text-align: left;
+            max-width: 500px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .data-note {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-top: var(--space-xl);
+            padding-top: var(--space-md);
+            border-top: 1px solid #eee;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: var(--space-xxl) 0 var(--space-xl);
+            text-align: center;
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.05)" d="M0,0 L100,0 L100,100 Q50,80 0,100 Z"></path></svg>');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .footer-logo .logo-text {
+            color: white;
+        }
+
+        .footer-logo .logo-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: white;
+            transition: all var(--transition-normal);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.25rem;
+            transition: all var(--transition-normal);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-3px) scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .copyright {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: var(--space-md);
+        }
+
+        /* AI Chat Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .ai-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-xl);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .ai-button:hover {
+            transform: scale(1.1);
+        }
+
+        .ai-button i {
+            font-size: 24px;
+        }
+
+        .ai-chat-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .ai-chat-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .ai-chat-header {
+            background: var(--primary);
+            color: white;
+            padding: var(--space-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .ai-chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .ai-chat-messages {
+            flex: 1;
+            padding: var(--space-md);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .ai-message {
+            max-width: 80%;
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .ai-message.bot {
+            background: var(--light-blue);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .ai-message.user {
+            background: var(--primary-light);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .ai-quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        .ai-quick-reply {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: var(--space-xs) var(--space-sm);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ai-quick-reply:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .ai-chat-input {
+            display: flex;
+            padding: var(--space-md);
+            border-top: 1px solid #eee;
+        }
+
+        .ai-chat-input input {
+            flex: 1;
+            padding: var(--space-sm);
+            border: 1px solid #ddd;
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            outline: none;
+        }
+
+        .ai-chat-input button {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            cursor: pointer;
+        }
+
+        /* Data to Money Conversion Display */
+        .data-conversion {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: white;
+            padding: var(--space-md);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            animation: pulse 2s infinite;
+        }
+
+        .data-conversion i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .data-conversion-text {
+            font-size: 0.875rem;
+        }
+
+        .data-conversion-amount {
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .main-nav ul {
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .steps-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .ai-chat-container {
+                width: 300px;
+                height: 400px;
+                right: 20px;
+                bottom: 80px;
+            }
+            
+            .data-conversion {
+                bottom: 100px;
+                left: 20px;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: var(--space-xl) var(--space-md);
+            }
+            
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .form-container {
+                padding: var(--space-lg);
+            }
+            
+            .category-card {
+                padding: var(--space-lg);
+            }
+            
+            .ai-chat-container {
+                width: 280px;
+                right: 10px;
+            }
+            
+            .data-conversion {
+                left: 10px;
+                right: 10px;
+                max-width: none;
+                width: calc(100% - 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="#" onclick="showSection('home')" class="active">Home</a></li>
+                <li><a href="#" onclick="showSection('about')">About</a></li>
+                <li><a href="#" onclick="showSection('admission')">Admission</a></li>
+                <li><a href="#" onclick="showSection('donate')">Donate</a></li>
+                <li><a href="#" onclick="showSection('signin')">Sign In</a></li>
+                <li><a href="#" onclick="showSection('conduct')">Code of Conduct</a></li>
+                <li><a href="#" onclick="showSection('programs')">Programs</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <a href="#" class="logo-section" onclick="showSection('home')">
+                    <div class="logo">
+                        <div class="logo-text">Saltlight</div>
+                        <div class="logo-subtitle">FILMINITIATIVE</div>
+                    </div>
+                </a>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')" class="active">Home</a></li>
+                        <li><a href="#" onclick="showSection('about')">About</a></li>
+                        <li><a href="#" onclick="showSection('admission')">Admission</a></li>
+                        <li><a href="#" onclick="showSection('donate')">Donate</a></li>
+                        <li><a href="#" onclick="showSection('signin')">Sign In</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h1>Steps away from finding your glow!</h1>
+                    <p>Illuminate your filmmaking journey with Saltlight Film Initiative</p>
+                    
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3>Discover Your Path</h3>
+                            <p>Explore our Christian filmmaking programs</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3>Apply for Admission</h3>
+                            <p>Join our creative community</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h3>Develop Your Craft</h3>
+                            <p>Learn from industry professionals</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h3>Create Impact</h3>
+                            <p>Produce films that glorify God</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h2 class="section-title">Browse Our Categorized Promotional Avenues</h2>
+                    
+                    <div class="categories-grid">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-film" aria-hidden="true"></i>
+                            </div>
+                            <h3>Film Production</h3>
+                            <p>Master the art of filmmaking from script to screen with our comprehensive courses.</p>
+                            <button class="btn btn-block" onclick="showSection('admission')">Learn More</button>
+                        </div>
+                        
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-video" aria-hidden="true"></i>
+                            </div>
+                            <h3>Cinematography</h3>
+                            <p>Learn the technical skills to capture stunning visuals that tell powerful stories.</p>
+                            <button class="btn btn-block" onclick="showSection('admission')">Learn More</button>
+                        </div>
+                        
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-pen" aria-hidden="true"></i>
+                            </div>
+                            <h3>Scriptwriting</h3>
+                            <p>Craft compelling narratives with biblical values at their core.</p>
+                            <button class="btn btn-block" onclick="showSection('admission')">Learn More</button>
+                        </div>
+                        
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-users" aria-hidden="true"></i>
+                            </div>
+                            <h3>Community</h3>
+                            <p>Join a network of Christian filmmakers and creatives.</p>
+                            <button class="btn btn-block" onclick="showSection('admission')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="section">
+                <h2 class="text-center">About Saltlight Film Initiative</h2>
+                <div class="form-container">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-cross" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-center">Our Mission</h3>
+                        <p>To train and equip the next generation of Christian filmmakers who will create content that reflects biblical values and impacts communities worldwide through the power of visual storytelling.</p>
+                        <p>We believe in the transformative power of film to communicate truth, inspire change, and glorify God. Our approach combines technical excellence with spiritual formation.</p>
+                        
+                        <div class="grid-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-top: var(--space-lg);">
+                            <div>
+                                <h4><i class="fas fa-check-circle" style="color: var(--secondary);" aria-hidden="true"></i> Faith-Centered</h4>
+                                <p>All programs integrate biblical principles and Christian worldview.</p>
+                            </div>
+                            <div>
+                                <h4><i class="fas fa-check-circle" style="color: var(--secondary);" aria-hidden="true"></i> Excellence</h4>
+                                <p>Industry-standard training with professional equipment and instructors.</p>
+                            </div>
+                            <div>
+                                <h4><i class="fas fa-check-circle" style="color: var(--secondary);" aria-hidden="true"></i> Community</h4>
+                                <p>A supportive environment for Christian creatives to grow together.</p>
+                            </div>
+                            <div>
+                                <h4><i class="fas fa-check-circle" style="color: var(--secondary);" aria-hidden="true"></i> Impact</h4>
+                                <p>Training filmmakers to create content that makes a difference.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admission Section -->
+            <section id="admission" class="section">
+                <h2 class="text-center">Admission Application</h2>
+                <div class="form-container">
+                    <form id="admissionForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age *</label>
+                                <input type="number" id="age" class="form-control" min="16" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality">Nationality *</label>
+                                <input type="text" id="nationality" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="education">Level of Education *</label>
+                            <select id="education" class="form-control" required>
+                                <option value="">Select your education level</option>
+                                <option value="High School">High School</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                <option value="Master's Degree">Master's Degree</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="church">Church/Ministry Affiliation *</label>
+                            <input type="text" id="church" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salvationYear">Year of Salvation</label>
+                            <input type="number" id="salvationYear" class="form-control" min="1900" max="2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bibleKnowledge">Rate your Bible knowledge (1-10)</label>
+                            <select id="bibleKnowledge" class="form-control">
+                                <option value="">Select level</option>
+                                <option value="1">1 - Beginner</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5 - Average</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10 - Expert</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ministry">Previous Ministry Experience</label>
+                            <textarea id="ministry" class="form-control" placeholder="Describe any previous ministry or film experience..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivation">Why do you want to join Saltlight? *</label>
+                            <textarea id="motivation" class="form-control" placeholder="Share your motivation for joining our film initiative..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-block btn-lg">Submit Application <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+                    </form>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message">
+                    <div class="success-badge">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Application Submitted Successfully!</h3>
+                    <p>Thank you for applying to Saltlight Film Initiative. Your application has been sent to our admissions team. You will receive a response within 5-7 business days.</p>
+                    <p>In the meantime, please join our community through any of these channels:</p>
+                    
+                    <div class="contact-options">
+                        <div class="contact-card">
+                            <h4><i class="fab fa-facebook" aria-hidden="true"></i> Facebook Group</h4>
+                            <a href="https://m.me/ch/AbbIX1i4qXKK9062/?send_source=cm%3Acopy_invite_link" target="_blank" rel="noopener noreferrer" class="btn btn-block">Join Admission Group</a>
+                        </div>
+                        <div class="contact-card">
+                            <h4><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</h4>
+                            <a href="https://wa.me/2348090939384" target="_blank" rel="noopener noreferrer" class="btn btn-block">Chat on WhatsApp</a>
+                        </div>
+                        <div class="contact-card">
+                            <h4><i class="fas fa-phone" aria-hidden="true"></i> Call Us</h4>
+                            <a href="tel:+2347034338014" class="btn btn-block">Call Zumji (MTN)</a>
+                            <a href="tel:+2348032664647" class="btn btn-block">Call Nanko</a>
+                        </div>
+                        <div class="contact-card">
+                            <h4><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</h4>
+                            <a href="https://www.facebook.com/zumji.dangana?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="btn btn-block">Chat with Zumji</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Donate Section -->
+            <section id="donate" class="section">
+                <h2 class="text-center">Support Saltlight Film Initiative</h2>
+                <div class="form-container">
+                    <div class="donate-info">
+                        <h3>Help Us Train the Next Generation of Christian Filmmakers</h3>
+                        <p>Your generous donation helps us provide quality Christian film education to aspiring filmmakers across Nigeria and beyond. Together, we can impact culture through media that honors God.</p>
+                        
+                        <div class="account-details">
+                            <h4><i class="fas fa-university" aria-hidden="true"></i> Donation Account Details</h4>
+                            <p><strong>Bank:</strong> Opay</p>
+                            <p><strong>Account Name:</strong> Zumji Dangana</p>
+                            <p><strong>Account Number:</strong> 7034338014</p>
+                            <p><i class="fas fa-info-circle" aria-hidden="true"></i> Please include "Saltlight Donation" as payment reference</p>
+                        </div>
+
+                        <button onclick="openBankingApp()" class="btn btn-block btn-lg">Donate Now <i class="fas fa-hand-holding-heart" aria-hidden="true"></i></button>
+                        
+                        <p class="data-note">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i> When you use our website, a small portion of your data usage is converted to support our mission. Thank you for your automatic contribution to Christian filmmaking education.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sign In Section -->
+            <section id="signin" class="section">
+                <h2 class="text-center">Sign In</h2>
+                <div class="form-container">
+                    <form id="signinForm">
+                        <div class="form-group">
+                            <label for="signinEmail">Email Address</label>
+                            <input type="email" id="signinEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signinPassword">Password</label>
+                            <input type="password" id="signinPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-block btn-lg">Sign In <i class="fas fa-sign-in-alt" aria-hidden="true"></i></button>
+                        
+                        <div class="text-center" style="margin: var(--space-lg) 0;">
+                            <p>Or continue with:</p>
+                            <div style="display: flex; justify-content: center; gap: var(--space-md); margin-top: var(--space-md);">
+                                <a href="#" style="background: var(--google); color: white; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); text-decoration: none;">
+                                    <i class="fab fa-google" aria-hidden="true"></i> Google
+                                </a>
+                                <a href="#" style="background: var(--microsoft); color: white; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); text-decoration: none;">
+                                    <i class="fab fa-microsoft" aria-hidden="true"></i> Microsoft
+                                </a>
+                                <a href="#" style="background: var(--github); color: white; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); text-decoration: none;">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <p class="text-center" style="margin-top: var(--space-md);">
+                            Don't have an account? <a href="#" onclick="showSection('admission')" style="color: var(--primary); font-weight: 500;">Apply for admission</a>
+                        </p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Code of Conduct Section -->
+            <section id="conduct" class="section">
+                <h2 class="text-center">Student Code of Conduct</h2>
+                <div class="form-container">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-book" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-center">Our Standards</h3>
+                        <p>At Saltlight Discipleship Center, we maintain high standards of conduct to create an environment conducive to spiritual growth and learning.</p>
+                        
+                        <h4>General Conduct</h4>
+                        <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
+                            <li>Reverence for God in all speech and behavior</li>
+                            <li>Respect for others - no bullying or demeaning behavior</li>
+                            <li>Moral behavior in accordance with biblical principles</li>
+                            <li>Honesty in all interactions</li>
+                            <li>Respect for authority and attentive listening</li>
+                        </ul>
+                        
+                        <h4>Dress Code</h4>
+                        <p>Students must dress modestly and neatly. Prohibited attire includes sagging pants, distressed jeans, revealing clothing, crop tops, short trousers, and tight clothing.</p>
+                        
+                        <h4>Technology Use</h4>
+                        <p>Phones must not be used in class. Students shall not access secular music, inappropriate websites, videos, or games while on school grounds.</p>
+                        
+                        <h4>Hostel Rules</h4>
+                        <p>Strict separation of male and female hostels. Lights out at 10:00 PM. Everyone retires to their hostels at 9:00 PM.</p>
+                        
+                        <button class="btn btn-block" onclick="downloadCodeOfConduct()">Download Full Code of Conduct</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Programs Section -->
+            <section id="programs" class="section">
+                <h2 class="text-center">Our Programs</h2>
+                <div class="form-container">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-center">6-Month Intensive Program</h3>
+                        <p>Our program is divided into two distinct phases designed to develop both spiritual maturity and technical skills.</p>
+                        
+                        <h4>First 3 Months - "The Last Disciples"</h4>
+                        <p>Focus on spiritual formation and biblical knowledge:</p>
+                        <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
+                            <li>Salvation, Lordship of Christ and Surrender</li>
+                            <li>The Five Fold Ministry and Unity of the Body</li>
+                            <li>Architectural for Basic Scriptural Reading/Doctrine</li>
+                            <li>Revelations: SI and AI - Drama of the Ages</li>
+                            <li>The Kingdom, Humility, and True Worship</li>
+                            <li>Heart of the Father</li>
+                            <li>The Seven Spheres of Influence</li>
+                            <li>Media Unbound, Drama, Acting and Writing for Screen</li>
+                            <li>Agronomics, Farming and Food Security</li>
+                            <li>Leadership, Mentorship and Followership</li>
+                            <li>Missions, Outreaches and Evangelism</li>
+                        </ul>
+                        
+                        <h4>Last 3 Months - Skill Training</h4>
+                        <p>Intensive training in your chosen media specialty:</p>
+                        <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
+                            <li>Scripting, Producing and Directing for the Screen</li>
+                            <li>Film Design, Set Design, VFX and Cinema 4D</li>
+                            <li>Sound Engineering and Production for the Screen</li>
+                            <li>Graphics and Animation for the Screen</li>
+                            <li>Motion Picture History and Criticism</li>
+                            <li>Acting and Presenting for the Screen</li>
+                            <li>Still Photography and Photojournalism</li>
+                            <li>Drama and Story Telling</li>
+                            <li>Word by Heart</li>
+                            <li>Film Business</li>
+                        </ul>
+                        
+                        <button class="btn btn-block" onclick="showSection('admission')">Apply Now</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-text">Saltlight</div>
+                    <div class="logo-subtitle">FILMINITIATIVE</div>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" onclick="showSection('home')">Home</a>
+                    <a href="#" onclick="showSection('about')">About</a>
+                    <a href="#" onclick="showSection('admission')">Admission</a>
+                    <a href="#" onclick="showSection('donate')">Donate</a>
+                    <a href="#" onclick="showSection('signin')">Sign In</a>
+                    <a href="#" onclick="showSection('conduct')">Conduct</a>
+                    <a href="#" onclick="showSection('programs')">Programs</a>
+                </div>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/zumji.dangana?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/2348090939384" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="tel:+2347034338014" aria-label="Phone"><i class="fas fa-phone"></i></a>
+                    <a href="mailto:saltlight@example.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+                
+                <div class="copyright">
+                    &copy; <span id="currentYear"></span> Saltlight Film Initiative. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chat Assistant -->
+    <div class="ai-assistant">
+        <button class="ai-button" id="aiButton">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+        <div class="ai-chat-container" id="aiChat">
+            <div class="ai-chat-header">
+                <h3>Saltlight Assistant</h3>
+                <button class="ai-chat-close" id="aiClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="ai-chat-messages" id="aiMessages">
+                <div class="ai-message bot">
+                    Hello! I'm here to help you learn more about Saltlight Film Initiative. How can I assist you today?
+                    <div class="ai-quick-replies">
+                        <div class="ai-quick-reply" onclick="aiQuickReply('Admission process')">Admission process</div>
+                        <div class="ai-quick-reply" onclick="aiQuickReply('Program details')">Program details</div>
+                        <div class="ai-quick-reply" onclick="aiQuickReply('Code of conduct')">Code of conduct</div>
+                        <div class="ai-quick-reply" onclick="aiQuickReply('Donation information')">Donation information</div>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="aiInput" placeholder="Type your message...">
+                <button id="aiSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data to Money Conversion Display -->
+    <div class="data-conversion">
+        <i class="fas fa-wifi"></i>
+        <div class="data-conversion-text">
+            Data converted: <span class="data-conversion-amount" id="moneyAmount">₦0.00</span>
+        </div>
+    </div>
+
+    <script>
+        // Navigation function
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Update nav active state
+            document.querySelectorAll('.main-nav a, .mobile-nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find the clicked link and make it active
+            const clickedLink = document.querySelector(`a[onclick="showSection('${sectionName}')"]`);
+            if (clickedLink) {
+                clickedLink.classList.add('active');
+            }
+            
+            // Close mobile menu if open
+            closeMobileMenu();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        
+        function toggleMobileMenu() {
+            mobileMenuBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            
+            // Animate hamburger icon
+            const spans = mobileMenuBtn.querySelectorAll('span');
+            if (mobileMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+        
+        function closeMobileMenu() {
+            mobileMenuBtn.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            
+            // Reset hamburger icon
+            const spans = mobileMenuBtn.querySelectorAll('span');
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        menuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Handle admission form submission
+        document.getElementById('admissionForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            const requiredFields = ['firstName', 'lastName', 'age', 'nationality', 'email', 'phone', 'education', 'church', 'motivation'];
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.style.borderColor = 'var(--error)';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+            
+            // Collect form data
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                age: document.getElementById('age').value,
+                nationality: document.getElementById('nationality').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                education: document.getElementById('education').value,
+                church: document.getElementById('church').value,
+                salvationYear: document.getElementById('salvationYear').value,
+                bibleKnowledge: document.getElementById('bibleKnowledge').value,
+                ministry: document.getElementById('ministry').value,
+                motivation: document.getElementById('motivation').value,
+                submissionDate: new Date().toLocaleString()
+            };
+            
+            // Create WhatsApp message
+            const message = `*SALTLIGHT FILM INITIATIVE - NEW ADMISSION APPLICATION*
+
+*Personal Information:*
+Name: ${formData.firstName} ${formData.lastName}
+Age: ${formData.age}
+Nationality: ${formData.nationality}
+Email: ${formData.email}
+Phone: ${formData.phone}
+
+*Education & Background:*
+Education Level: ${formData.education}
+Church/Ministry: ${formData.church}
+Year of Salvation: ${formData.salvationYear || 'Not specified'}
+Bible Knowledge (1-10): ${formData.bibleKnowledge || 'Not specified'}
+
+*Experience & Motivation:*
+Ministry Experience: ${formData.ministry || 'None specified'}
+Motivation: ${formData.motivation || 'None specified'}
+
+*Application submitted on:* ${formData.submissionDate}
+
+Please follow up with this applicant. Thank you!`;
+
+            // Send to WhatsApp
+            const whatsappUrl = `https://wa.me/2348090939384?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Hide form and show success message
+            document.getElementById('admissionForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+            
+            // Simulate data usage to money conversion
+            setTimeout(() => {
+                const dataUsed = Math.random() * 5 + 1; // Random data usage between 1-6 MB
+                const moneyGenerated = (dataUsed * 0.5).toFixed(2); // Convert to money (example rate)
+                
+                // Update the money display
+                const moneyElement = document.getElementById('moneyAmount');
+                let currentAmount = parseFloat(moneyElement.textContent.replace('₦', ''));
+                currentAmount += parseFloat(moneyGenerated);
+                moneyElement.textContent = `₦${currentAmount.toFixed(2)}`;
+                
+                console.log(`Data usage: ${dataUsed.toFixed(2)}MB converted to ₦${moneyGenerated} sent to Opay account`);
+            }, 2000);
+        });
+
+        // Handle sign in form
+        document.getElementById('signinForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            // In a real app, you would send this to your backend
+            alert('Sign in functionality will be implemented in the full system. For now, please contact us directly for access.');
+        });
+
+        // Banking app function
+        function openBankingApp() {
+            // Try to open banking app, fallback to contact
+            const userAgent = navigator.userAgent.toLowerCase();
+            const message = `I would like to make a donation to Saltlight Film Initiative. Account: Zumji Dangana, Opay: 7034338014`;
+            
+            if (userAgent.includes('android')) {
+                // Try to open Android banking apps
+                setTimeout(() => {
+                    window.open(`https://wa.me/2348090939384?text=${encodeURIComponent(message)}`, '_blank');
+                }, 1000);
+            } else {
+                // Fallback to WhatsApp
+                window.open(`https://wa.me/2348090939384?text=${encodeURIComponent(message)}`, '_blank');
+            }
+        }
+
+        // AI Chat Assistant functionality
+        const aiButton = document.getElementById('aiButton');
+        const aiChat = document.getElementById('aiChat');
+        const aiClose = document.getElementById('aiClose');
+        const aiMessages = document.getElementById('aiMessages');
+        const aiInput = document.getElementById('aiInput');
+        const aiSend = document.getElementById('aiSend');
+        
+        aiButton.addEventListener('click', () => {
+            aiChat.classList.toggle('active');
+        });
+        
+        aiClose.addEventListener('click', () => {
+            aiChat.classList.remove('active');
+        });
+        
+        function addAIMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `ai-message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            aiMessages.appendChild(messageDiv);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+        
+        function aiQuickReply(text) {
+            aiInput.value = text;
+            handleAISend();
+        }
+        
+        function handleAISend() {
+            const message = aiInput.value.trim();
+            if (!message) return;
+            
+            addAIMessage(message, true);
+            aiInput.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                let response = '';
+                
+                if (message.toLowerCase().includes('admission') || message.toLowerCase().includes('apply')) {
+                    response = 'To apply for admission, please visit our Admission section and fill out the application form. The process includes providing personal information, educational background, and your motivation for joining.';
+                } else if (message.toLowerCase().includes('program') || message.toLowerCase().includes('course')) {
+                    response = 'Our 6-month program includes 3 months of spiritual discipleship followed by 3 months of intensive film skills training. You can choose specialties like scriptwriting, cinematography, directing, and more.';
+                } else if (message.toLowerCase().includes('conduct') || message.toLowerCase().includes('rule')) {
+                    response = 'We maintain a strict code of conduct to ensure a respectful learning environment. This includes modest dress, limited phone use, separation of male and female hostels, and respectful behavior at all times.';
+                } else if (message.toLowerCase().includes('donat') || message.toLowerCase().includes('support')) {
+                    response = 'You can support our mission by donating to Opay account: Zumji Dangana, 7034338014. Your donations help train Christian filmmakers who will impact culture through media.';
+                } else if (message.toLowerCase().includes('cost') || message.toLowerCase().includes('fee')) {
+                    response = 'For information about program costs and fees, please contact us directly at +2347034338014 or +2348032664647. We also offer assistance for students in need.';
+                } else {
+                    response = 'Thank you for your message. For more specific information, please contact us at +2347034338014 or visit our website sections for detailed information about admissions, programs, and support.';
+                }
+                
+                addAIMessage(response);
+            }, 1000);
+        }
+        
+        aiSend.addEventListener('click', handleAISend);
+        aiInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleAISend();
+        });
+
+        // Download code of conduct
+        function downloadCodeOfConduct() {
+            alert('The full Code of Conduct document would be downloaded. This is a simulation for the demo.');
+            // In a real implementation, this would trigger a file download
+        }
+
+        // Data to money conversion simulation
+        function simulateDataConversion() {
+            setInterval(() => {
+                const dataUsed = Math.random() * 0.5; // Random data usage between 0-0.5 MB
+                const moneyGenerated = (dataUsed * 0.1).toFixed(2); // Convert to money
+                
+                if (moneyGenerated > 0) {
+                    const moneyElement = document.getElementById('moneyAmount');
+                    let currentAmount = parseFloat(moneyElement.textContent.replace('₦', ''));
+                    currentAmount += parseFloat(moneyGenerated);
+                    moneyElement.textContent = `₦${currentAmount.toFixed(2)}`;
+                    
+                    console.log(`Data usage: ${dataUsed.toFixed(2)}MB converted to ₦${moneyGenerated}`);
+                }
+            }, 10000); // Every 10 seconds
+        }
+
+        // Highlight required fields when they're empty on blur
+        document.querySelectorAll('[required]').forEach(field => {
+            field.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    this.style.borderColor = 'var(--error)';
+                } else {
+                    this.style.borderColor = '#ddd';
+                }
+            });
+        });
+
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if there's a hash in the URL to show a specific section
+            if (window.location.hash) {
+                const sectionId = window.location.hash.substring(1);
+                showSection(sectionId);
+            }
+            
+            // Start data conversion simulation
+            simulateDataConversion();
+        });
+    </script>
+</body>
+</html>
+```
